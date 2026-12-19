@@ -13,6 +13,17 @@
   --gap-r: 24px;
   --etire: 1.8;
 }
+/* Mode nuit, de 20 h à 8 h (heure du visiteur) */
+html.nuit {
+  --texte: #ececec;
+  --discret: #9b9b9b;
+  --fond: #121212;
+  --ligne: #2e2e2e;
+  color-scheme: dark;
+}
+html.nuit .intro, html.nuit .texte-legal p { color: #cfcfcf; }
+html.nuit .carte-voile { background: rgba(18, 18, 18, .82); }
+html.nuit .ph { background: #1c1c1c; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
 body {

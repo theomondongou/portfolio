@@ -245,3 +245,12 @@
   document.addEventListener("contextmenu", function (e) { if (surPhoto(e)) e.preventDefault(); });
   document.addEventListener("dragstart", function (e) { if (surPhoto(e)) e.preventDefault(); });
 })();
+
+/* Mode nuit : on revérifie l'heure chaque minute, au cas où la page reste ouverte à 20 h ou à 8 h. */
+(function () {
+  function maj() {
+    var h = new Date().getHours();
+    document.documentElement.classList.toggle("nuit", h >= 20 || h < 8);
+  }
+  setInterval(maj, 60000);
+})();
