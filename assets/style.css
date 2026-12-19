@@ -10,7 +10,8 @@
   --marge: clamp(20px, 8vw, 150px);
   --h: 300px;
   --gap: 8px;
-  --gap-r: 24px;
+  --gap-r: 8px;
+  --gap-bloc: 40px;
   --etire: 1.8;
 }
 /* Mode nuit, de 20 h à 8 h (heure du visiteur) */
@@ -80,6 +81,10 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
 .tete-pays .retour { margin-bottom: 4px; font-size: .85rem; color: var(--texte); border-bottom: 1px solid var(--ligne); transition: border-color .2s; }
 .tete-pays .retour:hover { border-color: var(--texte); }
 .lieu { margin: 48px var(--marge) 0; }
+.lieu-texte { max-width: 58ch; margin: -8px 0 16px; font-size: .8rem; line-height: 1.55; color: #6b6b6b; }
+.pays-texte { max-width: 62ch; margin: 18px var(--marge) 0; font-size: 1.05rem; color: #333; }
+html.nuit .pays-texte { color: #cfcfcf; }
+html.nuit .lieu-texte { color: #a3a3a3; }
 .lieu h2 { margin: 0 0 16px; font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
 
 /* Galerie justifiée : chaque photo garde ses proportions, les rangées remplissent la largeur */
@@ -161,10 +166,11 @@ body.lb-ouverte { overflow: hidden; }
   :root { --h: 220px; }
 }
 @media (max-width: 560px) {
+  .lieu-texte { font-size: .76rem; max-width: none; }
   .haut { flex-direction: column; gap: 10px; padding-top: 28px; }
   .nom { font-size: 1.2rem; }
   .intro { margin: 32px var(--marge) 36px; font-size: 1rem; }
-  :root { --h: 160px; --gap: 6px; --gap-r: 14px; --etire: 1.6; }
+  :root { --h: 160px; --gap: 6px; --gap-r: 6px; --gap-bloc: 26px; --etire: 1.6; }
   .lb { grid-template-columns: minmax(0, 1fr); }
   .lb-piste { grid-column: 1; }
   .lb-prec, .lb-suiv { display: none; }

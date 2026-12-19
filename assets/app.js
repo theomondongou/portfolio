@@ -25,26 +25,61 @@
     return h;
   }
 
-  /* Pages pays : on remplit chaque rangée jusqu'à une somme de proportions cible. */
-  function galerie(c) {
-    var W = largeur(c), g = gap(c);
-    if (W <= 0) return;
-    var cible = W >= 1000 ? 4.8 : W >= 640 ? 3.3 : 2.1;
-    var items = Array.prototype.map.call(c.children, function (el) { return { el: el, ar: parseFloat(el.dataset.ar) || 1.5 }; });
-    /* Découpage optimal : chaque rangée vise la même somme de proportions, la dernière comprise. */
+  /* Découpage optimal d'une suite de photos en rangées : chaque rangée vise la même somme de proportions. */
+  function decouper(items, cible) {
     var n = items.length, best = [0], prev = [0];
     for (var j = 1; j <= n; j++) {
       best[j] = Infinity; var sAR = 0;
       for (var i = j; i >= 1; i--) {
         sAR += items[i - 1].ar;
         if (sAR > cible * 2.2 && i < j) break;
-        var c = best[i - 1] + Math.pow(sAR - cible, 2);
-        if (c < best[j]) { best[j] = c; prev[j] = i - 1; }
+        var cout = best[i - 1] + Math.pow(sAR - cible, 2);
+        if (cout < best[j]) { best[j] = cout; prev[j] = i - 1; }
       }
     }
     var rangees = [];
     for (var k = n; k > 0; k = prev[k]) rangees.unshift(items.slice(prev[k], k));
-    rangees.forEach(function (rg) { poser(rg, W, g); });
+    return rangees;
+  }
+
+  /* Pages pays : rangées justifiées, photos « vedettes » seules et en grand,
+     espacement identique entre les photos et espace plus grand tous les 5 photos environ. */
+  function galerie(c) {
+    var W = largeur(c), g = gap(c);
+    if (W <= 0) return;
+    var cible = W >= 1000 ? 4.8 : W >= 640 ? 3.3 : 2.1;
+    var hNormal = W / cible;
+    var bloc = parseFloat(getComputedStyle(c).getPropertyValue("--gap-bloc")) || 40;
+    var items = Array.prototype.map.call(c.children, function (el) {
+      return { el: el, ar: parseFloat(el.dataset.ar) || 1.5, vedette: el.dataset.vedette === "1" };
+    });
+
+    var rangees = [], seg = [];
+    function vider() { if (seg.length) { decouper(seg, cible).forEach(function (r) { rangees.push({ items: r }); }); seg = []; } }
+    items.forEach(function (it) {
+      if (it.vedette) { vider(); rangees.push({ items: [it], vedette: true }); }
+      else seg.push(it);
+    });
+    vider();
+
+    var compte = 0;
+    rangees.forEach(function (r, k) {
+      var hMax = r.vedette ? Math.min(window.innerHeight * 0.85, 820, W / r.items[0].ar) : hNormal * 1.7;
+      var h = poser(r.items, W, g, hMax);
+      var somme = 0;
+      r.items.forEach(function (it) { somme += it.ar; it.el.style.marginTop = "0px"; it.el.style.marginLeft = ""; it.el.style.marginRight = ""; });
+      /* Une rangée qui n'occupe pas toute la largeur est centrée. */
+      if (somme * h + g * (r.items.length - 1) < W - 2) {
+        r.items[0].el.style.marginLeft = "auto";
+        r.items[r.items.length - 1].el.style.marginRight = "auto";
+      }
+      var nouveauBloc = k > 0 && (r.vedette || rangees[k - 1].vedette || compte >= 5);
+      if (nouveauBloc) {
+        r.items.forEach(function (it) { it.el.style.marginTop = (bloc - g) + "px"; });
+        compte = 0;
+      }
+      compte += r.items.length;
+    });
   }
 
   /* Accueil : un nombre fixe de couvertures par rangée. */
