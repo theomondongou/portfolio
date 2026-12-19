@@ -81,7 +81,7 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
 .tete-pays .retour { margin-bottom: 4px; font-size: .85rem; color: var(--texte); border-bottom: 1px solid var(--ligne); transition: border-color .2s; }
 .tete-pays .retour:hover { border-color: var(--texte); }
 .lieu { margin: 48px var(--marge) 0; }
-.lieu-texte { max-width: 58ch; margin: -8px 0 16px; font-size: .8rem; line-height: 1.55; color: #6b6b6b; }
+.lieu-texte { max-width: none; margin: -8px 0 16px; font-size: .8rem; line-height: 1.55; color: #6b6b6b; }
 .pays-texte { max-width: 62ch; margin: 18px var(--marge) 0; font-size: 1.05rem; color: #333; }
 html.nuit .pays-texte { color: #cfcfcf; }
 html.nuit .lieu-texte { color: #a3a3a3; }
