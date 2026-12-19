@@ -229,13 +229,10 @@
   if (n >= 1 && n <= liens.length) ouvrir(n - 1);
 })();
 
-/* Bouton « Haut de page » : il apparaît quand on a bien défilé. */
+/* Bouton « Haut de page », sous les dernières photos. */
 (function () {
   var b = document.querySelector(".haut-page");
   if (!b) return;
-  function maj() { b.classList.toggle("visible", window.scrollY > window.innerHeight * 1.2); }
-  window.addEventListener("scroll", maj, { passive: true });
-  maj();
   b.addEventListener("click", function () {
     var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });

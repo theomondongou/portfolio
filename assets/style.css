@@ -120,16 +120,14 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
 .lb-fermer { position: absolute; top: 20px; right: var(--marge); z-index: 1; font-size: .78rem !important; letter-spacing: .14em; text-transform: uppercase; }
 body.lb-ouverte { overflow: hidden; }
 
-/* Bouton haut de page */
+/* Bouton haut de page, centré sous les dernières photos */
+.haut-page-zone { margin: 56px var(--marge) 0; text-align: center; }
 .haut-page {
-  position: fixed; right: 24px; bottom: 24px; z-index: 5;
   background: var(--fond); color: var(--texte); border: 1px solid var(--ligne);
-  padding: 10px 14px; font: 500 .72rem/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase;
-  cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s, transform .25s, border-color .2s;
+  padding: 8px 12px; font: 500 .66rem/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  cursor: pointer; transition: border-color .2s;
 }
-.haut-page.visible { opacity: 1; pointer-events: auto; transform: none; }
 .haut-page:hover { border-color: var(--texte); }
-body.lb-ouverte .haut-page { display: none; }
 
 /* Mentions légales */
 .texte-legal { margin: 24px var(--marge) 0; max-width: 68ch; }
@@ -159,5 +157,4 @@ body.lb-ouverte .haut-page { display: none; }
   .lb { grid-template-columns: minmax(0, 1fr); }
   .lb-piste { grid-column: 1; }
   .lb-prec, .lb-suiv { display: none; }
-  .haut-page { right: 16px; bottom: 16px; }
 }
