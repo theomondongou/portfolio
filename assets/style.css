@@ -11,7 +11,7 @@
   --h: 300px;
   --gap: 8px;
   --gap-r: 8px;
-  --gap-bloc: 40px;
+  --gap-bloc: 8px;
   --etire: 1.8;
 }
 /* Mode nuit, de 20 h à 8 h (heure du visiteur) */
@@ -170,7 +170,7 @@ body.lb-ouverte { overflow: hidden; }
   .haut { flex-direction: column; gap: 10px; padding-top: 28px; }
   .nom { font-size: 1.2rem; }
   .intro { margin: 32px var(--marge) 36px; font-size: 1rem; }
-  :root { --h: 160px; --gap: 6px; --gap-r: 6px; --gap-bloc: 26px; --etire: 1.6; }
+  :root { --h: 160px; --gap: 6px; --gap-r: 6px; --gap-bloc: 6px; --etire: 1.6; }
   .lb { grid-template-columns: minmax(0, 1fr); }
   .lb-piste { grid-column: 1; }
   .lb-prec, .lb-suiv { display: none; }
