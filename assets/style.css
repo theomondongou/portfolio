@@ -1,0 +1,126 @@
+@font-face { font-family: "Inter Tight"; font-weight: 400; font-display: swap; src: url(inter-tight-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 500; font-display: swap; src: url(inter-tight-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 600; font-display: swap; src: url(inter-tight-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+  --texte: #111;
+  --discret: #767676;
+  --fond: #fff;
+  --ligne: #e8e8e8;
+  --marge: clamp(20px, 8vw, 150px);
+  --h: 300px;
+  --gap: 8px;
+  --gap-r: 24px;
+  --etire: 1.8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 400 16px/1.55 "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.discret { color: var(--discret); }
+
+/* En-tête */
+.haut {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 36px var(--marge) 0;
+}
+.nom { font-weight: 600; font-size: 1.75rem; letter-spacing: .09em; text-transform: uppercase; }
+.haut nav { display: flex; gap: 32px; }
+.haut nav a { font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; color: var(--discret); transition: color .2s; }
+.haut nav a:hover { color: var(--texte); }
+
+/* Accueil */
+.intro { max-width: 52ch; margin: 56px var(--marge) 56px; font-size: 1.35rem; line-height: 1.5; color: #333; }
+.grille-pays {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px var(--gap); padding: 0 var(--marge); align-items: start;
+  scroll-margin-top: 24px;
+}
+.js .grille-pays { display: flex; flex-wrap: wrap; column-gap: var(--gap); row-gap: 28px; }
+.carte { display: block; }
+.js .carte { flex: none; }
+.carte-img { position: relative; display: block; }
+.carte img { width: 100%; height: 100%; object-fit: contain; }
+.carte-voile {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px;
+  background: rgba(255, 255, 255, .86); color: var(--texte); text-align: center;
+  font-weight: 500; font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; transition: opacity .25s;
+}
+.carte:hover .carte-voile, .carte:focus-visible .carte-voile { opacity: 1; }
+.carte-nom { display: block; margin-top: 10px; font-weight: 500; font-size: 1rem; }
+.carte-nb { display: block; font-size: .85rem; color: var(--discret); }
+@media (hover: hover) {
+  .carte-nom, .carte-nb { display: none; }
+  .js .grille-pays { row-gap: var(--gap-r); }
+}
+@media (hover: none) { .carte-voile { display: none; } }
+
+/* Page pays */
+.tete-pays { margin: 56px var(--marge) 8px; }
+.tete-pays h1 { margin: 0; font-weight: 500; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.01em; line-height: 1.1; }
+.tete-pays p { margin: 10px 0 0; font-size: .9rem; }
+.tete-pays .retour { margin-top: 20px; font-size: 1.05rem; font-weight: 500; color: var(--texte); }
+.tete-pays a { border-bottom: 1px solid var(--ligne); }
+.tete-pays a:hover { border-color: var(--texte); }
+.lieu { margin: 48px var(--marge) 0; }
+.lieu h2 { margin: 0 0 16px; font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Galerie justifiée : chaque photo garde ses proportions, les rangées remplissent la largeur */
+.galerie { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.galerie::after { content: ""; flex-grow: 1e6; }
+.ph { position: relative; flex-basis: calc(var(--ar) * var(--h)); max-width: min(100%, calc(var(--ar) * var(--h) * var(--etire))); background: #f2f2f2; overflow: hidden; }
+.ph::before { content: ""; display: block; padding-bottom: calc(100% / var(--ar)); }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .25s; }
+.ph:hover img { opacity: .86; }
+.js .galerie { column-gap: var(--gap); row-gap: var(--gap-r); }
+.js .galerie::after { display: none; }
+.js .ph { flex: none; max-width: none; background: none; }
+.js .ph::before { display: none; }
+
+/* Visionneuse */
+.lb {
+  position: fixed; inset: 0; z-index: 10; background: var(--fond);
+  display: grid; grid-template-columns: 72px 1fr 72px; align-items: center;
+}
+.lb[hidden] { display: none; }
+.lb figure { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 0 24px; min-width: 0; }
+.lb img { max-width: 100%; max-height: calc(100dvh - 120px); width: auto; height: auto; object-fit: contain; }
+.lb figcaption { font-size: .8rem; color: var(--discret); letter-spacing: .04em; display: flex; gap: 18px; }
+.lb button:focus { outline: none; }
+.lb button:focus-visible { outline: 1px solid var(--texte); outline-offset: 4px; }
+.lb button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--texte); font: inherit; }
+.lb-prec, .lb-suiv { height: 100%; display: flex; align-items: center; justify-content: center; opacity: .55; transition: opacity .2s; }
+.lb-prec:hover, .lb-suiv:hover { opacity: 1; }
+.lb svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.lb-fermer { position: absolute; top: 20px; right: var(--marge); font-size: .78rem !important; letter-spacing: .14em; text-transform: uppercase; }
+body.lb-ouverte { overflow: hidden; }
+
+/* Pied de page */
+.bas { margin: 96px var(--marge) 0; padding: 32px 0 48px; border-top: 1px solid var(--ligne); font-size: .9rem; }
+.bas p { margin: 0 0 6px; }
+.bas a { border-bottom: 1px solid var(--ligne); }
+.bas a:hover { border-color: var(--texte); }
+.bas .discret { font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .grille-pays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nom { font-size: 1.4rem; }
+  .intro { font-size: 1.2rem; }
+  :root { --h: 220px; }
+}
+@media (max-width: 560px) {
+  .haut { flex-direction: column; gap: 10px; padding-top: 28px; }
+  .nom { font-size: 1.3rem; }
+  .intro { margin: 32px var(--marge) 36px; font-size: 1.1rem; }
+  :root { --h: 160px; --gap: 6px; --gap-r: 14px; --etire: 1.6; }
+  .lb { grid-template-columns: 1fr; }
+  .lb-prec, .lb-suiv { display: none; }
+  .lb figure { padding: 56px 0 24px; }
+}
