@@ -82,6 +82,17 @@
     });
   }
 
+  /* Retour depuis une page pays : on revient sur la couverture du pays qu'on vient de quitter. */
+  var ancreFaite = false;
+  function revenirAuPays() {
+    if (ancreFaite) return;
+    ancreFaite = true;
+    var h = location.hash;
+    if (h.indexOf("#p-") !== 0) return;
+    var el = document.getElementById(h.slice(1));
+    if (el) el.scrollIntoView({ block: "center" });
+  }
+
   /* Accueil : un nombre fixe de couvertures par rangée. */
   function accueil(c) {
     var W = largeur(c), g = gap(c);
@@ -106,6 +117,7 @@
       if (!voulu && rg.length < n && hPrec && !seuleHorizontale) poser(rg, W, g, hPrec);
       else hPrec = poser(rg, W, g);
     });
+    revenirAuPays();
   }
 
   function tout() {

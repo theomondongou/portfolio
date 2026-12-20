@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
   scroll-margin-top: 24px;
 }
 .js .grille-pays { display: flex; flex-wrap: wrap; column-gap: var(--gap); row-gap: 28px; }
-.carte { display: block; }
+.carte { display: block; scroll-margin-top: 24px; }
 .js .carte { flex: none; }
 .carte-img { position: relative; display: block; }
 .carte img { width: 100%; height: 100%; object-fit: contain; }
@@ -75,10 +75,10 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
 @media (hover: none) { .carte-voile { display: none; } }
 
 /* Page pays */
-.tete-pays { margin: 56px var(--marge) 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; }
+.tete-pays { margin: 56px var(--marge) 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 24px; }
 .tete-pays h1 { margin: 0; font-weight: 500; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.01em; line-height: 1.1; }
 .tete-pays p { margin: 10px 0 0; font-size: .9rem; }
-.tete-pays .retour { margin-bottom: 4px; font-size: .85rem; color: var(--texte); border-bottom: 1px solid var(--ligne); transition: border-color .2s; }
+.tete-pays .retour { justify-self: end; white-space: nowrap; margin-bottom: 4px; font-size: .85rem; color: var(--texte); border-bottom: 1px solid var(--ligne); transition: border-color .2s; }
 .tete-pays .retour:hover { border-color: var(--texte); }
 .lieu { margin: 48px var(--marge) 0; }
 .lieu-texte { max-width: none; margin: -8px 0 16px; font-size: .8rem; line-height: 1.55; color: #6b6b6b; }
