@@ -90,8 +90,8 @@
     el.classList.remove("montre", "revele");
     void el.offsetWidth;
     el.classList.add("revele", "montre");
-    setTimeout(function () { el.classList.remove("montre"); }, 2200);
-    setTimeout(function () { el.classList.remove("revele"); }, 3800);
+    setTimeout(function () { el.classList.remove("montre"); }, 1000);
+    setTimeout(function () { el.classList.remove("revele"); }, 2600);
   }
   var ancreFaite = false;
   function revenirAuPays() {
