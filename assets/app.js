@@ -105,7 +105,10 @@
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     } else {
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-      if (nav && nav.type === "back_forward") el = dernierPays();
+      if (nav && nav.type === "back_forward") {
+        el = dernierPays();
+        if (el && history.scrollRestoration === "manual") el.scrollIntoView({ block: "center" });
+      }
     }
     montrer(el);
   }
@@ -328,4 +331,14 @@
     document.documentElement.classList.toggle("nuit", h >= 20 || h < 8);
   }
   setInterval(maj, 60000);
+})();
+
+/* Une page rafraîchie repart toujours du haut. */
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function enHaut() { window.scrollTo(0, 0); }
+  enHaut();
+  window.addEventListener("load", function () { enHaut(); requestAnimationFrame(enHaut); });
 })();

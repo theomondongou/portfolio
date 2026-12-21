@@ -94,6 +94,7 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
 .pays-texte { max-width: 62ch; margin: 18px var(--marge) 0; font-size: 1.05rem; color: #333; }
 html.nuit .pays-texte { color: #cfcfcf; }
 html.nuit .lieu-texte { color: #a3a3a3; }
+@media (min-width: 1000px) { .lieu-texte { font-size: .88rem; } }
 .lieu h2 { margin: 0 0 16px; font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
 
 /* Galerie justifiée : chaque photo garde ses proportions, les rangées remplissent la largeur */
