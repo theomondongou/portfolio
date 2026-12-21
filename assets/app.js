@@ -82,16 +82,44 @@
     });
   }
 
-  /* Retour depuis une page pays : on revient sur la couverture du pays qu'on vient de quitter. */
+  /* Retour depuis une page pays : on revient sur la couverture du pays qu'on vient de quitter,
+     et son nom s'affiche quelques secondes avant de s'effacer. */
+  function montrer(el) {
+    if (!el) return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    el.classList.remove("montre", "revele");
+    void el.offsetWidth;
+    el.classList.add("revele", "montre");
+    setTimeout(function () { el.classList.remove("montre"); }, 2200);
+    setTimeout(function () { el.classList.remove("revele"); }, 3800);
+  }
   var ancreFaite = false;
   function revenirAuPays() {
     if (ancreFaite) return;
     ancreFaite = true;
     var h = location.hash;
-    if (h.indexOf("#p-") !== 0) return;
-    var el = document.getElementById(h.slice(1));
-    if (el) el.scrollIntoView({ block: "center" });
+    var el = null;
+    if (h.indexOf("#p-") === 0) {
+      el = document.getElementById(h.slice(1));
+      if (el) el.scrollIntoView({ block: "center" });
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    } else {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "back_forward") el = dernierPays();
+    }
+    montrer(el);
   }
+  function dernierPays() {
+    try { var s = sessionStorage.getItem("dernier-pays"); return s ? document.getElementById(s) : null; } catch (e) { return null; }
+  }
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest(".carte");
+    if (c && c.id) { try { sessionStorage.setItem("dernier-pays", c.id); } catch (er) {} }
+  });
+  /* Retour arrière du navigateur avec la page gardée en mémoire. */
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && document.querySelector(".grille-pays")) montrer(dernierPays());
+  });
 
   /* Accueil : un nombre fixe de couvertures par rangée. */
   function accueil(c) {

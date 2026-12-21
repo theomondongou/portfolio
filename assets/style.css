@@ -73,6 +73,15 @@ img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; us
   .js .grille-pays { row-gap: var(--gap-r); }
 }
 @media (hover: none) { .carte-voile { display: none; } }
+.carte:focus, .carte:target { outline: none; }
+.carte:focus-visible { outline: 1px solid var(--texte); outline-offset: 4px; }
+.carte { -webkit-tap-highlight-color: transparent; }
+.carte.revele .carte-voile { display: flex; transition: opacity 1.4s ease; }
+.carte.montre .carte-voile { opacity: 1; transition: opacity .3s ease; }
+@media (min-width: 1000px) {
+  .intro { max-width: none; }
+  .intro .phrase { display: block; }
+}
 
 /* Page pays */
 .tete-pays { margin: 56px var(--marge) 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 24px; }
